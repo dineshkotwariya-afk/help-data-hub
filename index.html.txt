@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Data Hub - Full Modern Pro</title>
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --radius: 14px;
+      --text: #111827;
+      --dark-bg: #1f2937;
+      --dark-card: #374151;
+      --dark-text: #f3f4f6;
+    }
+
+    body.dark {
+      background: var(--dark-bg);
+      color: var(--dark-text);
+    }
+    body.dark .card { background: var(--dark-card); color: var(--dark-text); }
+    body.dark #preview { background: #2d3645; border-color:#4b5563; }
+    body.dark input, body.dark textarea { background:#2d3645; color:white; border-color:#4b5563; }
+    body.dark .file-item { background:#2d3645; border-color:#4b5563; }
+
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); font-family:'Segoe UI', sans-serif; color:var(--text); }
+
+    header {
+      background: var(--primary);
+      padding: 20px;
+      color: white;
+      text-align:center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      letter-spacing:.5px;
+    }
+
+    .toggle-dark {
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:white;
+      padding:10px 14px;
+      border-radius:50px;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow:0 3px 6px rgba(0,0,0,.2);
+    }
+
+    body.dark .toggle-dark { background:#444; color:white; }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: var(--radius);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      transition: 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+
+    h3 { margin-top:0; font-size:1.3rem; }
+
+    input[type=file], input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 12px;
+      font-size: 1rem;
+      transition:.2s;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      font-size: 1rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: .2s;
+    }
+    button:hover { background: var(--primary-dark); }
+
+    /* Drag Drop */
+    #dropZone {
+      background:#eef2ff;
+      padding:40px;
+      border:2px dashed var(--primary);
+      border-radius:var(--radius);
+      text-align:center;
+      font-size:1.1rem;
+      color:#444;
+      cursor:pointer;
+      transition:.2s;
+    }
+    #dropZone:hover { background:#e0e7ff; }
+
+    .file-item {
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 10px;
+      border:1px solid #e5e7eb;
+      margin-top:10px;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .file-item:hover { background: #eef2ff; border-color:var(--primary); }
+
+    #preview {
+      min-height: 250px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 15px;
+      background:#f9fafb;
+      border-radius: var(--radius);
+      border:1px solid #e5e7eb;
+    }
+
+    .help-btn {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:var(--primary);
+      color:white;
+      padding:14px 20px;
+      border-radius:50px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="toggle-dark" onclick="toggleDark()">🌙 Dark Mode</div>
+<header>Help Data Hub</header>
+
+<div class="container">
+
+  <!-- Drag Drop Upload -->
+  <div class="card">
+    <h3>📁 Upload Files (Drag & Drop + Button)</h3>
+
+    <div id="dropZone">Yaha files drag & drop karein ya click karein</div>
+    <input id="fileInput" type="file" multiple style="display:none;" />
+    <div id="fileList"></div>
+  </div>
+
+  <!-- Preview Section -->
+  <div class="card">
+    <h3>🔍 File Preview</h3>
+    <div id="preview">Koi file select nahi hai.</div>
+    <button id="downloadBtn" style="display:none;">Download File</button>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="card">
+    <h3>📨 Contact / Help</h3>
+    <input type="text" placeholder="Your Name" />
+    <input type="email" placeholder="Email" />
+    <textarea placeholder="How can you help?" rows="4"></textarea>
+    <button onclick="alert('Message sent (demo)')">Send Message</button>
+  </div>
+
+</div>
+
+<div class="help-btn" onclick="alert('How can we help you?')">Need Help?</div>
+
+<script>
+  let currentFile = null;
+
+  function toggleDark(){ document.body.classList.toggle('dark'); }
+
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileList = document.getElementById('fileList');
+  const preview = document.getElementById('preview');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  dropZone.addEventListener('click',()=>fileInput.click());
+
+  dropZone.addEventListener('dragover', e=>{ e.preventDefault(); dropZone.style.background='#e0e7ff'; });
+  dropZone.addEventListener('dragleave', ()=> dropZone.style.background='#eef2ff');
+  dropZone.addEventListener('drop', e=>{
+    e.preventDefault();
+    dropZone.style.background='#eef2ff';
+    handleFiles(e.dataTransfer.files);
+  });
+
+  fileInput.addEventListener('change',()=> handleFiles(fileInput.files));
+
+  function handleFiles(files){
+    [...files].forEach(file =>{
+      const item=document.createElement('div');
+      item.className='file-item';
+      item.textContent=`${file.name} (${Math.round(file.size/1024)} KB)`;
+      item.onclick=()=>showPreview(file);
+      fileList.appendChild(item);
+    });
+  }
+
+  function showPreview(file){
+    currentFile=file;
+    downloadBtn.style.display='block';
+
+    const type=file.type;
+    const reader=new FileReader();
+
+    if(type.startsWith('image/')){
+      reader.onload=()=> preview.innerHTML=`<img src='${reader.result}' style='max-width:100%;border-radius:10px;'/>`;
+      reader.readAsDataURL(file);
+    }
+    else if(type==='application/pdf'){
+      const url=URL.createObjectURL(file);
+      preview.innerHTML=`<iframe src='${url}' style='width:100%;height:350px;border-radius:10px;'></iframe>`;
+    }
+    else if(type.startsWith('text/')){
+      reader.onload=()=> preview.innerHTML=`<pre style='white-space:pre-wrap;'>${reader.result}</pre>`;
+      reader.readAsText(file);
+    }
+    else{
+      preview.innerHTML='Is file ka preview available nahi hai';
+    }
+  }
+
+  downloadBtn.onclick=()=>{
+    if(!currentFile) return;
+    const url=URL.createObjectURL(currentFile);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=currentFile.name;
+    a.click();
+  }
+</script>
+
+<footer style="text-align:center;padding:20px;color:#666;font-size:.9rem;">© 2025 Help Data Hub • Full Modern UI + All Features</footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-bg" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:360px; width:90%;">
+      <h3>🔐 Login</h3>
+      <input id="loginUser" type="text" placeholder="Username" />
+      <input id="loginPass" type="password" placeholder="Password" />
+      <button onclick="doLogin()">Login</button>
+      <button style="background:#777; margin-left:10px" onclick="toggleLogin(false)">Close</button>
+    </div>
+  </div>
+
+  <!-- Floating Admin Button -->
+  <button onclick="openAdmin()" style="position:fixed; bottom:20px; right:20px; padding:14px 20px; border-radius:50%; background:#4f46e5; color:white; border:none; font-size:1.2rem; box-shadow:0 3px 10px rgba(0,0,0,0.2); cursor:pointer;">⚙️</button>
+
+  <script>
+    let loggedIn = false;
+
+    function toggleLogin(show) {
+      document.getElementById('loginModal').style.display = show ? 'flex' : 'none';
+    }
+    
+    function doLogin() {
+      const u = document.getElementById('loginUser').value;
+      const p = document.getElementById('loginPass').value;
+
+      if (u === 'admin' && p === 'admin') {
+        loggedIn = true;
+        alert('Login successful');
+        toggleLogin(false);
+      } else {
+        alert('Invalid login');
+      }
+    }
+
+    function openAdmin() {
+      if (!loggedIn) return toggleLogin(true);
+      alert('Welcome to Admin Panel (demo)');
+    }
+  </script>
+
+</body>
+</html>
